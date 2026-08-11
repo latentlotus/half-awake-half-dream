@@ -1,0 +1,56 @@
+{
+  "name": "half-awake-half-dream",
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1409,
+      "sha256": "9df07492062e51914047faf900625a70e8dbd409abf2504c1dd024534cf1dd44"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3231,
+      "sha256": "90b1d63575a213fbf61355c34a870594ed966c714c1c4b7834e08c570eaec357"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 9742,
+      "sha256": "0f663f4171058a4849bfb7437faf3fb1ec74b271318a65106f88f78c624e734b"
+    },
+    {
+      "path": "VERSION",
+      "bytes": 6,
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "bytes": 331,
+      "sha256": "2866df3b7a335b4469140fd50b32303e093fb4c0be454544c3cff994fcba9b1c"
+    },
+    {
+      "path": "references/diagnostics.md",
+      "bytes": 2670,
+      "sha256": "47547197cddb7bb6911c7ab66d11bd829e17850976fe04d75ac1ccedf0221918"
+    },
+    {
+      "path": "references/dissolution-operators.md",
+      "bytes": 2055,
+      "sha256": "c44595f3e5f18ab42d776f19cdf86d966e13fc0545049eb76d1a387cc5a52e65"
+    },
+    {
+      "path": "references/prompt-builder.md",
+      "bytes": 3705,
+      "sha256": "682acdad5c4ad5fef3651777c51f207a3309daf4753b904a18ed247e0fda1c19"
+    },
+    {
+      "path": "references/scene-strategies.md",
+      "bytes": 2097,
+      "sha256": "631393da33a1a4cdebb2e0f5e4f1a83cb9518c2c4e43d7789c6d81e20f583714"
+    },
+    {
+      "path": "references/wakefulness-modes.md",
+      "bytes": 1747,
+      "sha256": "392cd88859f5822ee0d82bfb50a5b2f7de5a8e2751e707a6865fd73075fedcfb"
+    }
+  ]
+}

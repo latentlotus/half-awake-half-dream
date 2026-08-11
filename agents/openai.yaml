@@ -1,0 +1,4 @@
+interface:
+  display_name: "Half Awake, Half Dream"
+  short_description: "Let real scenes drift continuously into watercolor dreams"
+  default_prompt: "Use $half-awake-half-dream to preserve this place while letting selected parts of the same scene gradually lose photographic certainty and dissolve into a calm watercolor dream."
