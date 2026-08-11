@@ -96,6 +96,14 @@ Translate decreasing visual certainty into painterly behavior:
 
 The real and painted states must still describe the **same objects, same geometry, same perspective, and same world**.
 
+## Examples
+
+Real-world transformation examples are available here:
+
+[Example Gallery](examples/README.md)
+
+The gallery includes original photographs and their Half Awake, Half Dream transformations.
+
 ---
 
 # Quick Start
