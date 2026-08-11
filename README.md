@@ -1,5 +1,7 @@
 # Half Awake, Half Dream
 
+![Half Awake, Half Dream Example](examples/results/scene_05_dream.png)
+
 **半梦半醒**
 
 A scene-preserving image transformation skill that lets a real photograph drift continuously into watercolor, ink, sketch, haze, and dream.
