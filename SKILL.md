@@ -1,6 +1,6 @@
 ---
 name: half-awake-half-dream
-description: Transform a user-supplied real-world scene photo into a continuous half-awake, half-dream image: preserve the place, geometry, and key subjects while allowing selected regions of the same scene to gradually lose photographic certainty and become watercolor, ink, haze, and unfinished hand-painted structure. Use for cityscapes, riversides, architecture, paths, foliage, skylines, travel photos, and environmental scenes when the user wants reality to dissolve into painting without frames, collage, poster layouts, or a hard split.
+description: "Transform a user-supplied real-world scene photo into a continuous half-awake, half-dream image: preserve the place, geometry, and key subjects while allowing selected regions of the same scene to gradually lose photographic certainty and become watercolor, ink, haze, and unfinished hand-painted structure. Use for cityscapes, riversides, architecture, paths, foliage, skylines, travel photos, and environmental scenes when the user wants reality to dissolve into painting without frames, collage, poster layouts, or a hard split."
 ---
 
 # Half Awake, Half Dream
