@@ -112,16 +112,297 @@ The gallery includes original photographs and their Half Awake, Half Dream trans
 
 ## 1. Install the skill
 
-Place the `half-awake-half-dream` folder in the skill directory used by your agent environment.
+### Codex: where local skills belong
 
-For a common Codex-style local setup:
+For current Codex versions, user-level local skills are discovered from:
 
-```bash
-mkdir -p ~/.codex/skills
-cp -a half-awake-half-dream ~/.codex/skills/
+```text
+$HOME/.agents/skills
 ```
 
-Your environment may use a different skill directory. Follow the documentation of the agent you are using if necessary.
+Repository-scoped skills are discovered from:
+
+```text
+<repository>/.agents/skills
+```
+
+Codex scans repository-level `.agents/skills` directories from the current working directory up to the repository root.
+
+> **Important:** Older examples on the internet may use `~/.codex/skills`. For current Codex local skill discovery, use `$HOME/.agents/skills` for user-level skills.
+
+The skill folder itself should look like this:
+
+```text
+.../.agents/skills/
+└── half-awake-half-dream/
+    ├── SKILL.md
+    ├── references/
+    ├── agents/
+    └── ...
+```
+
+`SKILL.md` must be directly inside the `half-awake-half-dream` folder.
+
+---
+
+### Linux
+
+Install directly from GitHub:
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/latentlotus/half-awake-half-dream.git \
+  ~/.agents/skills/half-awake-half-dream
+```
+
+If you already cloned the repository somewhere else:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -a half-awake-half-dream ~/.agents/skills/
+```
+
+Verify:
+
+```bash
+test -f ~/.agents/skills/half-awake-half-dream/SKILL.md && echo "Skill installed"
+```
+
+---
+
+### macOS
+
+Codex uses the same user-scope location:
+
+```text
+~/.agents/skills
+```
+
+Install with Terminal:
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/latentlotus/half-awake-half-dream.git \
+  ~/.agents/skills/half-awake-half-dream
+```
+
+If the repository is already on your Mac:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -a half-awake-half-dream ~/.agents/skills/
+```
+
+Verify:
+
+```bash
+test -f ~/.agents/skills/half-awake-half-dream/SKILL.md && echo "Skill installed"
+```
+
+---
+
+### Windows — native Codex / PowerShell
+
+The ChatGPT desktop app on Windows can run Codex natively using PowerShell.
+
+For a normal Windows user profile, Codex's user-level skill path corresponds to:
+
+```text
+C:\Users\<your-username>\.agents\skills
+```
+
+In PowerShell, install with:
+
+```powershell
+$skillsDir = Join-Path $HOME ".agents\skills"
+New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+
+git clone `
+  https://github.com/latentlotus/half-awake-half-dream.git `
+  (Join-Path $skillsDir "half-awake-half-dream")
+```
+
+Verify:
+
+```powershell
+Test-Path (Join-Path $HOME ".agents\skills\half-awake-half-dream\SKILL.md")
+```
+
+If the command returns:
+
+```text
+True
+```
+
+the files are in the expected location.
+
+If `git` is not installed on Windows, install Git first:
+
+```powershell
+winget install Git.Git
+```
+
+Then open a new terminal and repeat the clone command.
+
+---
+
+### Windows — Codex running inside WSL2
+
+The Windows desktop app can run the Codex agent either natively on Windows or inside WSL2.
+
+If **the Codex agent itself is configured to run in WSL2**, install the skill inside the Linux home directory of that WSL distribution:
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/latentlotus/half-awake-half-dream.git \
+  ~/.agents/skills/half-awake-half-dream
+```
+
+Verify from the WSL shell:
+
+```bash
+test -f ~/.agents/skills/half-awake-half-dream/SKILL.md && echo "Skill installed"
+```
+
+A typical location will therefore be similar to:
+
+```text
+/home/<linux-user>/.agents/skills/half-awake-half-dream
+```
+
+Do not confuse this with the native Windows location:
+
+```text
+C:\Users\<windows-user>\.agents\skills\half-awake-half-dream
+```
+
+Use the skill directory that belongs to the environment in which the Codex agent is actually running.
+
+In the Windows desktop app, the agent is Windows-native by default. If you switch the agent to WSL, restart the app before testing the skill.
+
+---
+
+### Repository-scoped installation
+
+If you want the skill to be available only while Codex is working in one repository, install it into that repository's `.agents/skills` directory instead of your user home.
+
+From the repository root:
+
+```bash
+mkdir -p .agents/skills
+git clone https://github.com/latentlotus/half-awake-half-dream.git \
+  .agents/skills/half-awake-half-dream
+```
+
+Equivalent structure:
+
+```text
+your-project/
+├── .agents/
+│   └── skills/
+│       └── half-awake-half-dream/
+│           └── SKILL.md
+└── ...
+```
+
+This is useful when a team wants the skill version to travel with a specific repository.
+
+---
+
+### Updating an existing Git installation
+
+If you installed the skill with `git clone`, update it with:
+
+#### Linux / macOS / WSL
+
+```bash
+cd ~/.agents/skills/half-awake-half-dream
+git pull
+```
+
+#### Windows PowerShell
+
+```powershell
+Set-Location (Join-Path $HOME ".agents\skills\half-awake-half-dream")
+git pull
+```
+
+---
+
+### Confirm that Codex can see the skill
+
+Codex normally detects local skill changes automatically. If a newly installed or updated skill does not appear, restart Codex.
+
+In **Codex CLI or the Codex IDE extension**:
+
+```text
+/skills
+```
+
+opens the skills selector.
+
+You can also type:
+
+```text
+$
+```
+
+and select:
+
+```text
+half-awake-half-dream
+```
+
+For direct invocation:
+
+```text
+$half-awake-half-dream
+```
+
+Then continue with your image request.
+
+Example:
+
+```text
+$half-awake-half-dream
+
+Transform the attached photograph using Balanced Drift.
+Preserve the original scene geometry and let the distant background dissolve into watercolor.
+```
+
+---
+
+### ChatGPT Skills
+
+If your ChatGPT account or workspace exposes the Skills feature, you can install the skill through the Skills UI rather than copying it into a local Codex directory.
+
+In ChatGPT:
+
+1. Open **Plugins**.
+2. Open the **Skills** tab.
+3. Choose **Create**.
+4. Choose **Upload from your computer**.
+5. Upload the skill package/folder as supported by the interface.
+
+To explicitly select an installed skill in ChatGPT, use:
+
+```text
+@
+```
+
+and choose **Half Awake, Half Dream**.
+
+ChatGPT and local Codex installations are separate surfaces; do not assume that installing a personal skill in one surface automatically installs it everywhere.
+
+---
+
+### Other Agent hosts
+
+This repository uses a standard `SKILL.md`-based skill structure.
+
+For other agents that support Agent Skills, follow that agent's own installation path and invocation syntax.
+
+Do not assume that Codex's `$HOME/.agents/skills` path or `$skill-name` invocation syntax applies to every third-party agent.
 
 ---
 
@@ -176,13 +457,29 @@ Keep the original scene recognizable.
 Let the distant parts become more dreamlike while the foreground remains clearer.
 ```
 
-### About slash commands
+### Codex invocation syntax
 
-Some agent environments may expose installed skills through `/...` commands, while others do not.
+For Codex CLI and the Codex IDE extension, the supported discovery/invocation flow is:
 
-If your interface explicitly shows this skill as a slash command, use the slash syntax provided by that interface.
+```text
+/skills
+```
 
-Do **not** assume `/half-awake-half-dream` exists in every agent host.
+to browse installed skills, or type:
+
+```text
+$
+```
+
+to mention a skill directly.
+
+For this skill, explicit invocation is:
+
+```text
+$half-awake-half-dream
+```
+
+Do **not** assume `/half-awake-half-dream` is a valid command. `/skills` is the Codex skill selector; `$half-awake-half-dream` is the explicit skill mention.
 
 ---
 
@@ -563,7 +860,7 @@ The skill is intended to provide the visual logic even when the backend changes.
 
 # Examples
 
-Example images will be added to this repository.
+Example images are included in this repository.
 
 The example source photographs are **real photographs**, not synthetic source scenes.
 
@@ -604,6 +901,10 @@ half-awake-half-dream/
 ├── MANIFEST.json
 ├── agents/
 │   └── openai.yaml
+├── examples/
+│   ├── README.md
+│   ├── original/
+│   └── results/
 └── references/
     ├── diagnostics.md
     ├── dissolution-operators.md
@@ -660,6 +961,18 @@ There is **no non-commercial restriction**.
 See [`LICENSE`](LICENSE) for the full license text.
 
 ---
+
+---
+
+# Codex Documentation References
+
+The installation and invocation instructions above follow the current OpenAI Codex documentation:
+
+- [Build skills — OpenAI / Codex](https://learn.chatgpt.com/docs/build-skills)
+- [ChatGPT desktop app for Windows — OpenAI](https://learn.chatgpt.com/docs/windows/windows-app)
+- [Codex with WSL — OpenAI](https://learn.chatgpt.com/docs/windows/wsl)
+- [Skills in ChatGPT — OpenAI Help Center](https://help.openai.com/en/articles/20001066)
+
 
 # Version
 
